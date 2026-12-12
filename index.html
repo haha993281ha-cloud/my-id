@@ -206,7 +206,8 @@ const maxSpeed=500;
 let distance=0,score=0,coins=0;
 let playing=true,ended=false;
 let spawnTime=0,coinTime=0;
-let braking=false;
+let speeding=false;
+
 
 function left(){if(playing&&!ended)lane=Math.max(-1,lane-1)}
 function right(){if(playing&&!ended)lane=Math.min(1,lane+1)}
@@ -214,11 +215,11 @@ function right(){if(playing&&!ended)lane=Math.min(1,lane+1)}
 document.getElementById("left").onclick=left;
 document.getElementById("right").onclick=right;
 
-document.getElementById("brake").ontouchstart=()=>braking=true;
-document.getElementById("brake").ontouchend=()=>braking=false;
-document.getElementById("brake").onmousedown=()=>braking=true;
-document.getElementById("brake").onmouseup=()=>braking=false;
-document.getElementById("brake").onmouseleave=()=>braking=false;
+document.getElementById("speed").ontouchstart=()=>speeding=true;
+document.getElementById("speed").ontouchend=()=>speeding=false;
+document.getElementById("speed").onmousedown=()=>speeding=true;
+document.getElementById("speed").onmouseup=()=>speeding=false;
+document.getElementById("speed").onmouseleave=()=>speeding=false;
 
 document.getElementById("pause").onclick=()=>{
  if(ended)return;
@@ -233,7 +234,7 @@ window.addEventListener("keydown",e=>{
  if(e.key==="ArrowDown")braking=true;
 });
 window.addEventListener("keyup",e=>{
- if(e.key==="ArrowDown")braking=false;
+ if(e.key==="ArrowDown")speeding=false;
 });
 
 function crash(){
@@ -264,7 +265,7 @@ function update(dt){
  if(!playing||ended)return;
 
  // Speed gradually increases
- if(!braking){
+ if(!speeding){
   speed=Math.min(speed+4*dt,maxSpeed);
  }else{
   speed=Math.max(speed-35*dt,0);
